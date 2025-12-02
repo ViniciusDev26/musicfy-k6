@@ -1,0 +1,26 @@
+{
+  "name": "musicfy-k6-tests",
+  "version": "1.0.0",
+  "description": "K6 load and functional tests for Musicfy API",
+  "scripts": {
+    "test:rest:functional": "node --env-file=.env scripts/run-test.js functional",
+    "test:rest:load": "node --env-file=.env scripts/run-test.js load",
+    "test:soap:functional": "node --env-file=.env scripts/run-test.js soap-functional",
+    "test:soap:load": "node --env-file=.env scripts/run-test.js soap-load",
+    "test:grpc:functional": "node --env-file=.env scripts/run-test.js grpc-functional",
+    "test:grpc:load": "node --env-file=.env scripts/run-test.js grpc-load",
+    "test:graphql:functional": "node --env-file=.env scripts/run-test.js graphql-functional",
+    "test:graphql:load": "node --env-file=.env scripts/run-test.js graphql-load"
+  },
+  "keywords": [
+    "k6",
+    "load-testing",
+    "performance"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/k6": "^0.52.0",
+    "typescript": "^5.3.3"
+  }
+}
