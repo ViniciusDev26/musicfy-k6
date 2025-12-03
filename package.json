@@ -3,14 +3,20 @@
   "version": "1.0.0",
   "description": "K6 load and functional tests for Musicfy API",
   "scripts": {
-    "test:rest:functional": "node --env-file=.env scripts/run-test.js functional",
-    "test:rest:load": "node --env-file=.env scripts/run-test.js load",
-    "test:soap:functional": "node --env-file=.env scripts/run-test.js soap-functional",
-    "test:soap:load": "node --env-file=.env scripts/run-test.js soap-load",
-    "test:grpc:functional": "node --env-file=.env scripts/run-test.js grpc-functional",
-    "test:grpc:load": "node --env-file=.env scripts/run-test.js grpc-load",
-    "test:graphql:functional": "node --env-file=.env scripts/run-test.js graphql-functional",
-    "test:graphql:load": "node --env-file=.env scripts/run-test.js graphql-load"
+    "test:rest:csharp": "node --env-file=.env scripts/run-test.js load",
+    "test:rest:java": "node --env-file=.env scripts/run-test.js rest-java-load",
+    "test:soap:csharp": "node --env-file=.env scripts/run-test.js soap-load",
+    "test:soap:java": "node --env-file=.env scripts/run-test.js soap-java-load",
+    "test:grpc:csharp": "node --env-file=.env scripts/run-test.js grpc-csharp-load",
+    "test:grpc:java": "node --env-file=.env scripts/run-test.js grpc-java-load",
+    "test:graphql:csharp": "node --env-file=.env scripts/run-test.js graphql-load",
+    "test:graphql:java": "node --env-file=.env scripts/run-test.js graphql-java-load",
+    "compare:rest": "node scripts/compare-live.js rest",
+    "compare:soap": "node scripts/compare-live.js soap",
+    "compare:grpc": "node scripts/compare-live.js grpc",
+    "compare:graphql": "node scripts/compare-live.js graphql",
+    "html:from-json": "node scripts/generate-html-from-json.js",
+    "populate": "node --env-file=.env scripts/populate-data.js"
   },
   "keywords": [
     "k6",

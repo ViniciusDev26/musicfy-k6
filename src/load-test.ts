@@ -16,14 +16,16 @@ const errorRate = new Rate('errors');
 // Configuração do teste
 export const options = {
   stages: [
-    { duration: '30s', target: 10 },  // Ramp up para 10 usuários em 30s
-    { duration: '1m', target: 10 },   // Mantém 10 usuários por 1 minuto
-    { duration: '30s', target: 50 },  // Ramp up para 50 usuários em 30s
-    { duration: '2m', target: 50 },   // Mantém 50 usuários por 2 minutos
-    { duration: '30s', target: 0 },   // Ramp down para 0
+    { duration: '30s', target: 50 },   // Ramp up para 50 usuários em 30s
+    { duration: '1m', target: 50 },    // Mantém 50 usuários por 1 minuto
+    { duration: '30s', target: 200 },  // Ramp up para 200 usuários em 30s
+    { duration: '2m', target: 200 },   // Mantém 200 usuários por 2 minutos
+    { duration: '30s', target: 500 },  // Ramp up para 500 usuários em 30s
+    { duration: '2m', target: 500 },   // Mantém 500 usuários por 2 minutos (pico)
+    { duration: '30s', target: 0 },    // Ramp down para 0
   ],
   thresholds: {
-    http_req_duration: ['p(95)<500'], // 95% das requisições devem completar em menos de 500ms
+    http_req_duration: ['p(95)<1000', 'p(99)<2000'], // 95% < 1s, 99% < 2s
     http_req_failed: ['rate<0.1'],    // Taxa de erro deve ser menor que 10%
     errors: ['rate<0.1'],              // Taxa de erro customizada menor que 10%
   },
